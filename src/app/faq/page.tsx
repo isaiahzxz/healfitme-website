@@ -8,7 +8,7 @@ import { FAQS } from "@/lib/faq";
 export const metadata: Metadata = {
   title: "FAQ | HealFitMe",
   description:
-    "Answers about HealFitMe: how the recovery score works, whether you need a wearable, what the sessions are, your data, early testing and pricing.",
+    "Answers about HealFitMe: how the recovery score works, whether you need a wearable, what the sessions are, your data, the waitlist and pricing.",
 };
 
 export default function FaqPage() {

@@ -19,3 +19,6 @@ grant select, insert, update, delete on public.waitlist to service_role;
 -- Added later: where people heard about HealFitMe. Run this once if the table already exists.
 -- (first_name now holds the full name people type in.)
 alter table public.waitlist add column if not exists heard_from text;
+
+-- Added later: answers from the 5-question quiz pop-up. Run this once.
+alter table public.waitlist add column if not exists quiz jsonb;

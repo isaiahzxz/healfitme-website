@@ -42,7 +42,7 @@ export default function SessionsPage() {
         <Reveal>
           <p className="mt-14 max-w-2xl text-[15px] text-ink-soft">
             Each morning HealFitMe picks one session for you from this library, based on your score, your body, your
-            kit and your time. The session library is still being filmed for early testing.
+            kit and your time. The session library is still being filmed ahead of launch.
           </p>
         </Reveal>
       </div>

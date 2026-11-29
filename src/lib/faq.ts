@@ -11,7 +11,7 @@ export const FAQ_CATEGORIES: { id: FaqCategory; label: string }[] = [
   { id: "basics", label: "The basics" },
   { id: "data", label: "Your data" },
   { id: "coaches", label: "Sessions" },
-  { id: "launch", label: "Early testing and pricing" },
+  { id: "launch", label: "Waitlist and pricing" },
 ];
 
 export const FAQS: FaqItem[] = [
@@ -73,7 +73,7 @@ export const FAQS: FaqItem[] = [
     id: "data-waitlist",
     category: "data",
     q: "What do you do with my name and email?",
-    a: "We use them to tell you when early testing opens and to share HealFitMe updates. We also keep your answer about where you heard of us, so we know what is working. Nothing else.",
+    a: "We use them to tell you when early access opens and to share HealFitMe updates. We also keep your answer about where you heard of us, so we know what is working. Nothing else.",
   },
   {
     id: "coach-who",
@@ -97,19 +97,19 @@ export const FAQS: FaqItem[] = [
     id: "coach-one",
     category: "coaches",
     q: "Can I message a coach directly?",
-    a: "Not at the moment. Guided sessions and clubs are where it starts, and early testers will hear first about anything more.",
+    a: "Not at the moment. Guided sessions and clubs are where it starts, and people on the waitlist will hear first about anything more.",
   },
   {
     id: "launch-when",
     category: "launch",
-    q: "When does early testing start?",
-    a: "Soon. HealFitMe is coming to iOS, and the current build runs on demo data. Sign up and we will email you when early testing opens.",
+    q: "When can I use HealFitMe?",
+    a: "Soon. HealFitMe is coming to iOS, and the current build runs on demo data. Join the waitlist and we will email you when early access opens.",
   },
   {
     id: "launch-price",
     category: "launch",
     q: "How much will it cost?",
-    a: "We have not announced pricing. Early testers will hear first, well before anything is charged.",
+    a: "We have not announced pricing. People on the waitlist will hear first, well before anything is charged.",
   },
   {
     id: "launch-device",

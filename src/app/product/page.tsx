@@ -153,7 +153,7 @@ export default function ProductPage() {
         <Reveal className="mx-auto flex max-w-3xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <p className="display text-[clamp(1.75rem,3.6vw,2.5rem)]">Want to try it?</p>
           <div className="flex flex-wrap gap-x-8 gap-y-3">
-            <ArrowLink href="#waitlist">Join early testing</ArrowLink>
+            <ArrowLink href="#waitlist">Join the waitlist</ArrowLink>
             <ArrowLink href="/faq">Read the FAQ</ArrowLink>
           </div>
         </Reveal>

@@ -3,6 +3,7 @@ import { Inter_Tight } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { QuizPopup } from "@/components/QuizPopup";
 import "./globals.css";
 
 const font = Inter_Tight({
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "HealFitMe | Know how recovered you are, every morning",
   description:
-    "HealFitMe is an iPhone app for people who train. Get a Recovery score out of 100 each morning and one thing to do today. Join early testing.",
+    "HealFitMe is an iPhone app for people who train. Get a Recovery score out of 100 each morning and one thing to do today. Join the waitlist.",
   openGraph: {
     title: "HealFitMe | Know how recovered you are, every morning",
     description:
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Nav />
         {children}
         <Footer />
+        <QuizPopup />
         <Analytics />
       </body>
     </html>

@@ -26,7 +26,7 @@ export function Trust() {
         </ul>
         <Reveal>
           <p className="mt-14 max-w-2xl text-[14px] text-white/55">
-            Planned for early testing and launch in the EU and EEA, the UK, the US, Canada, Australia and New
+            Planned for launch in the EU and EEA, the UK, the US, Canada, Australia and New
             Zealand, with GDPR-level privacy for everyone.
           </p>
         </Reveal>

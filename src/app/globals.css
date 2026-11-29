@@ -207,3 +207,17 @@ details[open] > .faq-answer,
   details[open] > .faq-answer, .faq-answer-open { animation: none; }
   details.faq-item::details-content { transition: none; }
 }
+
+/* Quiz pop-up */
+@keyframes quiz-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes quiz-rise { from { opacity: 0; transform: translateY(28px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes quiz-step { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+.quiz-overlay { animation: quiz-fade 0.35s ease-out both; }
+.quiz-card { animation: quiz-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.quiz-step { animation: quiz-step 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .quiz-overlay, .quiz-card, .quiz-step { animation: none; }
+}
+
+/* The quiz card takes focus when it opens so keyboards land inside it; it shouldn't show a ring for that. */
+.quiz-card:focus-visible { outline: none; }

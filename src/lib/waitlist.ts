@@ -1,5 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { cleanQuiz, type QuizAnswers } from "./quiz";
 import { HEARD_FROM } from "./waitlist-goals";
 
 export interface WaitlistEntry {
@@ -8,6 +9,8 @@ export interface WaitlistEntry {
   heardFrom: string;
   /** Which form on the site the signup came from (hero, footer...). */
   source: string | null;
+  /** Answers from the 5-question quiz, when the signup came from it. */
+  quiz: QuizAnswers | null;
 }
 
 export type SaveResult = "created" | "duplicate";
@@ -46,7 +49,7 @@ export function parseEntry(
   const rawSource = typeof b.source === "string" ? b.source.trim() : "";
   const source = rawSource ? rawSource.slice(0, 40) : null;
 
-  return { ok: true, entry: { email, name, heardFrom, source } };
+  return { ok: true, entry: { email, name, heardFrom, source, quiz: cleanQuiz(b.quiz) } };
 }
 
 /**
@@ -76,34 +79,25 @@ async function saveToSupabase(
     Prefer: "return=minimal",
   };
 
-  let res = await fetch(endpoint, {
-    method: "POST",
-    headers,
-    body: JSON.stringify({
-      email: entry.email,
-      first_name: entry.name,
-      heard_from: entry.heardFrom,
-      source: entry.source,
-    }),
-  });
+  const row: Record<string, unknown> = {
+    email: entry.email,
+    first_name: entry.name,
+    heard_from: entry.heardFrom,
+    source: entry.source,
+    ...(entry.quiz ? { quiz: entry.quiz } : {}),
+  };
 
-  // If the heard_from column has not been added yet (see supabase/waitlist.sql),
-  // keep the answer by folding it into `source` instead of losing the signup.
-  if (res.status === 400) {
+  // If a newer column (heard_from, quiz) has not been added yet (see supabase/waitlist.sql),
+  // fold its value into `source` and retry, so the signup is never lost.
+  let res = await fetch(endpoint, { method: "POST", headers, body: JSON.stringify(row) });
+  for (let attempt = 0; attempt < 2 && res.status === 400; attempt++) {
     const text = await res.text().catch(() => "");
-    if (text.includes("heard_from")) {
-      res = await fetch(endpoint, {
-        method: "POST",
-        headers,
-        body: JSON.stringify({
-          email: entry.email,
-          first_name: entry.name,
-          source: `${entry.source ?? "site"} | heard: ${entry.heardFrom}`.slice(0, 200),
-        }),
-      });
-    } else {
-      throw new Error(`Supabase insert failed: 400 ${text.slice(0, 300)}`);
-    }
+    const missing = ["heard_from", "quiz"].find((c) => c in row && text.includes(c));
+    if (!missing) throw new Error(`Supabase insert failed: 400 ${text.slice(0, 300)}`);
+    const value = row[missing];
+    delete row[missing];
+    row.source = `${row.source ?? "site"} | ${missing}: ${typeof value === "string" ? value : JSON.stringify(value)}`.slice(0, 500);
+    res = await fetch(endpoint, { method: "POST", headers, body: JSON.stringify(row) });
   }
 
   if (res.status === 409) return "duplicate"; // unique(email) violation

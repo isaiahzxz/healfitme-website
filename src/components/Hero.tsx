@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { OPEN_QUIZ_EVENT } from "./QuizPopup";
 
 export function Hero() {
   const photo = useRef<HTMLDivElement>(null);
@@ -52,21 +53,22 @@ export function Hero() {
           HealFitMe is an iPhone app for people who train. Get a Recovery score out of 100 and one thing to do today.
         </p>
         <div className="line-up mt-8 flex flex-wrap items-center gap-3" style={{ animationDelay: "0.45s" }}>
-          <a
-            href="#waitlist"
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_QUIZ_EVENT))}
             className="rounded-[16px] bg-white px-7 py-4 text-[16px] font-medium text-ink transition hover:bg-sky-2"
           >
-            Join early testing
-          </a>
+            Get my recovery plan
+          </button>
           <a
-            href="#app"
+            href="#waitlist"
             className="rounded-[16px] border border-white/60 px-7 py-4 text-[16px] font-medium text-white transition hover:bg-white/10"
           >
-            Watch the app
+            Join the waitlist
           </a>
         </div>
         <p className="line-up mt-6 text-[14px] text-white/80" style={{ animationDelay: "0.6s" }}>
-          Coming soon to iOS. Early testing is by invitation.
+          Coming soon to iOS. Join the waitlist for early access and special perks.
         </p>
       </div>
     </section>

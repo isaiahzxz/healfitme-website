@@ -21,9 +21,9 @@ export async function Footer() {
 
       <div className="mx-auto flex max-w-[1200px] flex-col justify-end px-6 pb-8 pt-64 md:min-h-[900px] md:pt-40">
         <Reveal>
-          <h2 className="display text-[clamp(3rem,9vw,8rem)] leading-[0.95]">Join early testing</h2>
+          <h2 className="display text-[clamp(3rem,9vw,8rem)] leading-[0.95]">Join the waitlist</h2>
           <p className="mt-5 max-w-lg text-[18px] text-white/85">
-            Sign up and we will email you when early testing opens on iPhone.
+            Get early access on iPhone, founding-member perks and a first look at new features.
           </p>
           <div className="mt-8 max-w-xl">
             <WaitlistForm source="footer" />
@@ -45,7 +45,7 @@ export async function Footer() {
             <ul className="mt-4 space-y-2.5 text-[15px] text-white/85">
               <li><Link href="/privacy" className="inline-block py-1.5 hover:text-white">Privacy</Link></li>
               <li><Link href="/terms" className="inline-block py-1.5 hover:text-white">Terms</Link></li>
-              <li><a href="#waitlist" className="inline-block py-1.5 hover:text-white">Early testing</a></li>
+              <li><a href="#waitlist" className="inline-block py-1.5 hover:text-white">Waitlist</a></li>
             </ul>
           </nav>
           <div />

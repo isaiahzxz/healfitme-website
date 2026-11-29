@@ -35,7 +35,7 @@ export function Nav() {
         className="block bg-[linear-gradient(90deg,#f6f1ea,#e7ebf8)] px-4 py-2 text-center text-[13px] text-ink"
       >
         <span className="opacity-70">Coming soon to iOS.</span>{" "}
-        <span className="underline underline-offset-4">Join early testing</span>
+        <span className="underline underline-offset-4">Join the waitlist for special perks</span>
       </a>
 
       <nav
@@ -88,7 +88,7 @@ export function Nav() {
             }`}
           >
             <span className="sm:hidden">Join</span>
-            <span className="hidden sm:inline">Join early testing</span>
+            <span className="hidden sm:inline">Join the waitlist</span>
           </a>
           <button
             type="button"

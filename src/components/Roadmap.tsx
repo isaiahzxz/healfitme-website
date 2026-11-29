@@ -48,7 +48,7 @@ export function Roadmap() {
             href="#waitlist"
             className="mt-9 inline-block rounded-[16px] bg-white px-8 py-4 text-[17px] text-ink transition hover:bg-sky-2"
           >
-            Join early testing
+            Join the waitlist
           </a>
         </Reveal>
 

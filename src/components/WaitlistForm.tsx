@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { HEARD_FROM } from "@/lib/waitlist-goals";
+import { JOINED_KEY } from "./QuizPopup";
 
 type State =
   | { kind: "idle" }
@@ -9,7 +10,7 @@ type State =
   | { kind: "done"; duplicate: boolean; name: string }
   | { kind: "error"; message: string };
 
-/** Early-testing signup: name, email and where they heard about HealFitMe. */
+/** Waitlist signup: name, email and where they heard about HealFitMe. */
 export function WaitlistForm({ source }: { source: string }) {
   const [state, setState] = useState<State>({ kind: "idle" });
   const [heard, setHeard] = useState("");
@@ -47,6 +48,11 @@ export function WaitlistForm({ source }: { source: string }) {
         name: String(data.get("name") ?? "").trim().split(" ")[0],
       });
       setHeard("");
+      try {
+        window.localStorage.setItem(JOINED_KEY, "1");
+      } catch {
+        // storage blocked; the quiz may still pop up later
+      }
       form.reset();
     } catch {
       setState({
@@ -67,8 +73,8 @@ export function WaitlistForm({ source }: { source: string }) {
         </p>
         <p className="mt-2 text-ink-soft">
           {state.duplicate
-            ? "We already have your email. We'll write to you when early testing opens."
-            : "Thanks for signing up. We'll email you when early testing opens on iPhone."}
+            ? "We already have your email. We'll write to you when early access opens."
+            : "Thanks for joining. We'll email you when early access opens on iPhone."}
         </p>
       </div>
     );
@@ -161,7 +167,7 @@ export function WaitlistForm({ source }: { source: string }) {
         disabled={busy}
         className="w-full rounded-[16px] bg-black px-8 py-4 text-[16px] font-medium text-white transition hover:bg-blue-deep disabled:opacity-60"
       >
-        {busy ? "Signing you up..." : "Join early testing"}
+        {busy ? "Joining..." : "Join the waitlist"}
       </button>
       {state.kind === "error" && (
         <p role="alert" className="text-[14px] font-medium text-[#ffb4ab]">
