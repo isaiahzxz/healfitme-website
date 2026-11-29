@@ -4,8 +4,6 @@ import { ArrowLink } from "@/components/ArrowLink";
 import { PageHero } from "@/components/PageHero";
 import { PhoneVideo } from "@/components/PhoneVideo";
 import { Reveal } from "@/components/Reveal";
-import { Score } from "@/components/Score";
-import { Trust } from "@/components/Trust";
 
 export const metadata: Metadata = {
   title: "The app | HealFitMe",
@@ -24,7 +22,7 @@ const AREAS: Area[] = [
   {
     id: "setup",
     title: "Set up in about a minute",
-    body: "A first-run flow of about 60 seconds. It asks your name and birth year, your activities and training days, your goal, the time you have for recovery, your injuries and kit, then Apple Health and reminders. It ends on a building-your-profile screen that leads into your first check-in. There is no starting score: the first check-in gives it.",
+    body: "Answer a few questions about your training, goal, time and kit. Your first check-in gives your first score.",
     shots: [
       { src: "intro-1", alt: "Setup step 1: what should we call you" },
       { src: "intro-5", alt: "Setup step 5: time for recovery each day" },
@@ -34,7 +32,7 @@ const AREAS: Area[] = [
   {
     id: "home",
     title: "Home",
-    body: "A blue band shows your Recovery score as a large number out of 100, a word for how you are doing and the change since yesterday. Below it sit the week at a glance, a quick check-in, a card to finish your profile if you skipped answers, and today's mission. Connect a wearable and sleep, resting heart rate and HRV appear too.",
+    body: "Your Recovery score, your week at a glance and today's mission, all on one screen.",
     shots: [
       { src: "home-before", alt: "Home before the morning check-in" },
       { src: "home-after", alt: "Home after the check-in, with a score of 83 and today's mission" },
@@ -43,25 +41,25 @@ const AREAS: Area[] = [
   {
     id: "mission",
     title: "Today's mission",
-    body: "Your mission is revealed on Home. Start guided session opens a preview with the moves, the level and the coach, and nothing starts until you swipe the Swipe to start bar. Tap Not today to skip it, with Undo and a Try a shorter one option.",
+    body: "One coach video picked for you. Preview the moves, then swipe to start, or skip it.",
     shots: [{ src: "mission", alt: "Mission preview with the moves, level and coach" }],
   },
   {
     id: "session",
     title: "Guided session",
-    body: "The guided workout turns your phone sideways and fills the screen. Each move has a timer, and you can pause or skip a move. If you leave halfway, the app asks Stop session? A finish screen asks how it felt. The videos in the early build are placeholders.",
+    body: "A full-screen guided workout with a timer for each move. Pause or skip anytime.",
     shots: [],
   },
   {
     id: "stats",
     title: "Stats",
-    body: "In order: Recovery score, Recovery trend, resting heart rate and HRV, sleep duration and consistency, sleep quality, steps, active minutes, training load, missions completed and completion rate, then your own logs of weight and meals. Heart, sleep quality and training load show only with a connected wearable, and Steps shows N/A without one.",
+    body: "Your recovery trend, sleep, steps and training load over time. Some cards need a wearable.",
     shots: [{ src: "stats", alt: "The Stats screen with the Recovery trend, sleep, steps and training load" }],
   },
   {
     id: "club",
     title: "Club",
-    body: "Pick one club at a time: Runners, Athletes, Gym & Strength, Office Workers, Students, or Adventurers & Travelers. Inside your club you see members' streaks, share your progress, and react to each other's posts. Club options let you turn on club alerts, invite people, switch to another club or leave.",
+    body: "Join one club, see each other's streaks, share your progress and react to posts.",
     shots: [
       { src: "club-none", alt: "The Club tab before joining, with all clubs to choose from" },
       { src: "club-joined", alt: "The Gym & Strength club feed with members' streaks and a shared session" },
@@ -71,7 +69,7 @@ const AREAS: Area[] = [
   {
     id: "profile",
     title: "Profile",
-    body: "You, inside a ring of this month's check-ins, then three stats, then your Account and Support lists. The pencil opens Edit profile, one page with every answer the setup asked. Devices shows what is read from Apple Health, and Privacy and data explains what is saved.",
+    body: "Your month of check-ins, your stats, your devices and your privacy settings.",
     shots: [
       { src: "profile", alt: "The Profile screen" },
       { src: "devices", alt: "Profile devices: what is read from Apple Health" },
@@ -85,7 +83,7 @@ export default function ProductPage() {
     <main>
       <PageHero
         title="What you see when you open HealFitMe"
-        body="A Recovery score, a five-question check-in and one mission a day. These are the screens in our current early-testing build, which runs on demo data."
+        body="A Recovery score, a quick check-in and one mission a day."
       >
         <div className="mx-auto w-full max-w-[290px]">
           <PhoneVideo
@@ -139,15 +137,12 @@ export default function ProductPage() {
           ))}
           <Reveal>
             <p className="max-w-2xl text-[17px] text-ink-soft">
-              Also in the app: a notifications panel, a six-card Recovery Wrapped you can share, and sign-up, log-in
-              and account screens.
+              Also in the app: notifications and a weekly Recovery Wrapped you can share. Screens use demo data.
             </p>
           </Reveal>
         </div>
       </section>
 
-      <Score />
-      <Trust />
 
       <section className="bg-sky-2 px-6 py-16">
         <Reveal className="mx-auto flex max-w-3xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
