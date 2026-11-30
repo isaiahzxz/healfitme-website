@@ -10,8 +10,10 @@ import { HEARD_FROM } from "@/lib/waitlist-goals";
 
 /** How long someone is on the site before the quiz appears. */
 const DELAY_MS = 18_000;
-/** Set once the quiz has been shown in any way, so the automatic pop-up never appears twice. */
-const STORE_KEY = "hfm-quiz";
+/** Per visit (sessionStorage): set once the quiz has been shown, so it pops up at most once per visit. */
+const SEEN_KEY = "hfm-quiz-seen";
+/** Per visit: when this visit started, so the 18 seconds count from arrival, not from each page change. */
+const VISIT_START_KEY = "hfm-visit-start";
 export const JOINED_KEY = "hfm-joined";
 /** Fire this on window to open the quiz from a button. */
 export const OPEN_QUIZ_EVENT = "hfm:open-quiz";
@@ -27,18 +29,19 @@ type Step =
   | { kind: "signup" }
   | { kind: "done"; name: string; duplicate: boolean };
 
-function readStore(key: string) {
+/** localStorage lasts across visits; sessionStorage lasts for one visit (until the tab is closed). */
+function readStore(key: string, area: "local" | "session" = "local") {
   try {
-    return window.localStorage.getItem(key);
+    return (area === "local" ? window.localStorage : window.sessionStorage).getItem(key);
   } catch {
     return null;
   }
 }
-function writeStore(key: string, value: string) {
+function writeStore(key: string, value: string, area: "local" | "session" = "local") {
   try {
-    window.localStorage.setItem(key, value);
+    (area === "local" ? window.localStorage : window.sessionStorage).setItem(key, value);
   } catch {
-    // storage blocked (private mode): the quiz may show again next visit, which is fine
+    // storage blocked (private mode): worst case the quiz shows again, which is fine
   }
 }
 
@@ -50,24 +53,30 @@ export function QuizPopup() {
   const card = useRef<HTMLDivElement>(null);
 
   const show = useCallback((how: "timer" | "button") => {
-    // Seen once is enough: after this the automatic pop-up stays away for good.
-    if (readStore(STORE_KEY) !== "done") writeStore(STORE_KEY, "seen");
+    // Once per visit: after this the automatic pop-up waits for the next visit.
+    writeStore(SEEN_KEY, "1", "session");
     setStep({ kind: "intro" });
     setAnswers({});
     setOpen(true);
     track("quiz_open", { how });
   }, []);
 
-  // Open automatically once, after DELAY_MS on the site.
+  // Open automatically once per visit, DELAY_MS after the visit started.
   useEffect(() => {
     if (SKIP_PATHS.some((p) => pathname.startsWith(p))) return;
     if (readStore(JOINED_KEY)) return;
-    if (readStore(STORE_KEY)) return;
+    if (readStore(SEEN_KEY, "session")) return;
+
+    let start = Number(readStore(VISIT_START_KEY, "session"));
+    if (!start) {
+      start = Date.now();
+      writeStore(VISIT_START_KEY, String(start), "session");
+    }
 
     let id = 0;
     const tryOpen = () => {
-      // Already opened from a "Find my plan" button while we were waiting.
-      if (readStore(STORE_KEY)) return;
+      // Already opened from a "Find my plan" button, or joined, while we were waiting.
+      if (readStore(SEEN_KEY, "session") || readStore(JOINED_KEY)) return;
       // Don't interrupt someone who is typing in a form.
       const el = document.activeElement;
       if (el && ["INPUT", "SELECT", "TEXTAREA"].includes(el.tagName)) {
@@ -76,7 +85,7 @@ export function QuizPopup() {
       }
       show("timer");
     };
-    id = window.setTimeout(tryOpen, DELAY_MS);
+    id = window.setTimeout(tryOpen, Math.max(0, start + DELAY_MS - Date.now()));
     return () => window.clearTimeout(id);
   }, [pathname, show]);
 
@@ -172,7 +181,6 @@ export function QuizPopup() {
             <Signup
               answers={answers}
               onDone={(name, duplicate) => {
-                writeStore(STORE_KEY, "done");
                 writeStore(JOINED_KEY, "1");
                 setStep({ kind: "done", name, duplicate });
               }}
