@@ -9,7 +9,7 @@ export function Faq() {
   );
 
   return (
-    <section id="faq" className="bg-white px-6 py-24 md:py-32">
+    <section id="faq" className="bg-white px-6 py-16 md:py-32">
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1fr_1.6fr]">
         <Reveal>
           <h2 className="display text-[clamp(2.2rem,5vw,3.75rem)]">

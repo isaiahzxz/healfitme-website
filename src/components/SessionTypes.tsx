@@ -11,11 +11,11 @@ export function SessionTypes({ types }: { types: string[] }) {
   const hidden = types.length - SHOWN;
 
   return (
-    <ul className="flex flex-wrap items-center gap-3">
+    <ul className="flex flex-wrap items-center gap-2 md:gap-3">
       {visible.map((t) => (
         <li
           key={t}
-          className="rounded-[18px] bg-[#f8f8f8] px-6 py-3.5 text-[17px] shadow-[0_10px_24px_-18px_rgba(0,0,0,0.35)] ring-1 ring-black/[0.05]"
+          className="rounded-[16px] bg-[#f8f8f8] px-4 py-2.5 text-[15px] md:rounded-[18px] md:px-6 md:py-3.5 md:text-[17px] shadow-[0_10px_24px_-18px_rgba(0,0,0,0.35)] ring-1 ring-black/[0.05]"
         >
           {t}
         </li>

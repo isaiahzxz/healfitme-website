@@ -23,7 +23,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   if (!c) notFound();
 
   return (
-    <main className="bg-[#f3f3f3] px-6 pb-28 pt-36 text-ink md:pt-44">
+    <main className="bg-[#f3f3f3] px-5 pb-16 pt-28 text-ink md:px-6 md:pb-28 md:pt-44">
       <div className="mx-auto max-w-[1200px]">
         <nav aria-label="Breadcrumb" className="text-[16px]">
           <Link href="/sessions" className="text-ink-soft transition hover:text-ink">
@@ -34,25 +34,25 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         </nav>
 
         <Reveal>
-          <h1 className="display mt-12 max-w-[1000px] text-[clamp(3rem,7.5vw,6.5rem)] leading-[0.98]">{c.title}</h1>
-          <p className="mt-8 max-w-[1050px] text-[clamp(1.05rem,1.5vw,1.3rem)] leading-relaxed">{c.description}</p>
+          <h1 className="display mt-8 max-w-[1000px] text-[clamp(2.5rem,7.5vw,6.5rem)] md:mt-12 leading-[0.98]">{c.title}</h1>
+          <p className="mt-5 max-w-[1050px] md:mt-8 text-[clamp(1.05rem,1.5vw,1.3rem)] leading-relaxed">{c.description}</p>
         </Reveal>
 
-        <section className="mt-16">
+        <section className="mt-12 md:mt-16">
           <h2 className="display text-[clamp(1.9rem,3.2vw,2.6rem)]">Session types</h2>
           <div className="mt-7">
             <SessionTypes types={c.types} />
           </div>
         </section>
 
-        <hr className="mt-14 border-black/10" />
+        <hr className="mt-10 border-black/10 md:mt-14" />
 
-        <section className="mt-16">
+        <section className="mt-12 md:mt-16">
           <h2 className="display text-[clamp(1.9rem,3.2vw,2.6rem)]">Sessions</h2>
-          <ul className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          <ul className="mt-6 grid gap-4 md:mt-9 md:gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {c.sessions.map((s, i) => (
               <Reveal key={s.title} delay={i * 70}>
-                <li className="relative aspect-square overflow-hidden rounded-[32px] shadow-[0_24px_50px_-30px_rgba(0,0,0,0.45)]">
+                <li className="relative aspect-[4/3] overflow-hidden rounded-[28px] sm:aspect-square sm:rounded-[32px] shadow-[0_24px_50px_-30px_rgba(0,0,0,0.45)]">
                   <Image
                     src={`/images/sessions/${s.img}.webp`}
                     alt=""
@@ -72,15 +72,15 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           </ul>
         </section>
 
-        <section className="mt-24">
+        <section className="mt-14 md:mt-24">
           <h2 className="display text-[clamp(1.9rem,3.2vw,2.6rem)]">Frequently asked questions about {c.name.toLowerCase()}</h2>
-          <div className="mt-9 max-w-[900px] space-y-4">
+          <div className="mt-6 max-w-[900px] space-y-3 md:mt-9 md:space-y-4">
             {c.faqs.map((f) => (
               <details
                 key={f.q}
-                className="faq-item group rounded-[28px] bg-[#f8f8f8] px-8 py-6 shadow-[0_14px_30px_-24px_rgba(0,0,0,0.35)] ring-1 ring-black/[0.04]"
+                className="faq-item group rounded-[22px] bg-[#f8f8f8] px-6 py-5 md:rounded-[28px] md:px-8 md:py-6 shadow-[0_14px_30px_-24px_rgba(0,0,0,0.35)] ring-1 ring-black/[0.04]"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[18px] [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[16px] md:text-[18px] [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <svg
                     aria-hidden="true"
@@ -103,7 +103,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           </div>
         </section>
 
-        <div className="mt-20 flex flex-wrap gap-3">
+        <div className="mt-12 flex flex-wrap gap-2.5 md:mt-20 md:gap-3">
           {CATEGORIES.filter((o) => o.slug !== c.slug).map((o) => (
             <Link
               key={o.slug}

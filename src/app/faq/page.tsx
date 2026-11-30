@@ -40,7 +40,7 @@ export default function FaqPage() {
         body="What we can tell you about HealFitMe today, including what we have not decided yet."
       />
 
-      <section className="bg-white px-6 py-20 md:py-28">
+      <section className="bg-white px-6 py-12 md:py-28">
         <div className="mx-auto max-w-3xl">
           <Reveal>
             <FaqExplorer />

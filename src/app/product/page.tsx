@@ -85,7 +85,7 @@ export default function ProductPage() {
         title="What you see when you open HealFitMe"
         body="A Recovery score, a quick check-in and one mission a day."
       >
-        <div className="mx-auto w-full max-w-[290px]">
+        <div className="mx-auto w-full max-w-[230px] md:max-w-[290px]">
           <PhoneVideo
             name="app-walkthrough"
             poster="/video/poster-app.webp"
@@ -94,19 +94,19 @@ export default function ProductPage() {
         </div>
       </PageHero>
 
-      <section className="bg-white px-6 py-24 md:py-32">
-        <div className="mx-auto max-w-[1100px] space-y-24 md:space-y-32">
+      <section className="bg-white px-6 py-14 md:py-32">
+        <div className="mx-auto max-w-[1100px] space-y-16 md:space-y-32">
           {AREAS.map((a, i) => (
             <Reveal key={a.id}>
               <article
                 id={a.id}
-                className={`grid items-center gap-10 md:gap-16 ${
+                className={`grid items-center gap-6 md:gap-16 ${
                   a.shots.length ? "md:grid-cols-2" : "md:grid-cols-1"
                 }`}
               >
                 <div className={i % 2 && a.shots.length ? "md:order-2" : ""}>
                   <h2 className="display text-[clamp(2rem,3.8vw,3rem)]">{a.title}</h2>
-                  <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink-soft">{a.body}</p>
+                  <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-ink-soft md:mt-5 md:text-[17px]">{a.body}</p>
                 </div>
                 {a.shots.length > 0 && (
                   <div
@@ -117,7 +117,7 @@ export default function ProductPage() {
                     {a.shots.map((s) => (
                       <div
                         key={s.src}
-                        className="w-[62vw] max-w-[240px] shrink-0 snap-center rounded-[26px] bg-ink p-[5px] shadow-[0_30px_60px_-30px_rgba(15,26,56,0.5)] md:w-full md:max-w-[200px] md:flex-1 md:shrink md:first:max-w-[220px] md:only:max-w-[270px]"
+                        className="w-[52vw] max-w-[220px] shrink-0 snap-center rounded-[26px] bg-ink p-[5px] shadow-[0_30px_60px_-30px_rgba(15,26,56,0.5)] md:w-full md:max-w-[200px] md:flex-1 md:shrink md:first:max-w-[220px] md:only:max-w-[270px]"
                       >
                         <div className="relative aspect-[780/1688] overflow-hidden rounded-[21px] bg-sky-2">
                           <Image

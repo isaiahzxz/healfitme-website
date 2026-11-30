@@ -42,8 +42,8 @@ export function Hero() {
         className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.25)_0%,rgba(0,0,0,0.18)_40%,rgba(0,0,0,0.65)_100%)]"
       />
 
-      <div className="mx-auto w-full max-w-[956px] px-6 pb-16 md:pb-20">
-        <h1 className="line-up display text-[clamp(2.6rem,5.4vw,4.2rem)]" style={{ animationDelay: "0.15s" }}>
+      <div className="mx-auto w-full max-w-[956px] px-6 pb-10 md:pb-20">
+        <h1 className="line-up display text-[clamp(2.4rem,5.4vw,4.2rem)]" style={{ animationDelay: "0.15s" }}>
           Know how recovered you are, every morning
         </h1>
         <p
@@ -52,22 +52,22 @@ export function Hero() {
         >
           HealFitMe is an iPhone app for people who train. Get a Recovery score out of 100 and one thing to do today.
         </p>
-        <div className="line-up mt-8 flex flex-wrap items-center gap-3" style={{ animationDelay: "0.45s" }}>
+        <div className="line-up mt-7 grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3" style={{ animationDelay: "0.45s" }}>
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event(OPEN_QUIZ_EVENT))}
-            className="rounded-[16px] bg-white px-7 py-4 text-[16px] font-medium text-ink transition hover:bg-sky-2"
+            className="rounded-[16px] bg-white px-7 py-4 text-center text-[16px] font-medium text-ink transition hover:bg-sky-2"
           >
             Get my recovery plan
           </button>
           <a
             href="#waitlist"
-            className="rounded-[16px] border border-white/60 px-7 py-4 text-[16px] font-medium text-white transition hover:bg-white/10"
+            className="rounded-[16px] border border-white/60 px-7 py-4 text-center text-[16px] font-medium text-white transition hover:bg-white/10"
           >
             Join the waitlist
           </a>
         </div>
-        <p className="line-up mt-6 text-[14px] text-white/80" style={{ animationDelay: "0.6s" }}>
+        <p className="line-up mt-5 hidden text-[14px] text-white/80 sm:block" style={{ animationDelay: "0.6s" }}>
           Coming soon to iOS. Join the waitlist for early access and special perks.
         </p>
       </div>

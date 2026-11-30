@@ -41,7 +41,7 @@ export function Nav() {
       <nav
         aria-label="Main"
         className={`flex items-center justify-between px-5 md:grid md:grid-cols-[1fr_auto_1fr] py-3 transition-colors duration-500 md:px-10 ${
-          solid || lightTop ? "bg-white text-ink" : "text-white"
+          solid || lightTop || open ? "bg-white text-ink" : "text-white"
         }`}
       >
         {/* The mark sits in the far left corner, the word "HealFitMe" in the center (side by side on phones). */}
@@ -84,7 +84,7 @@ export function Nav() {
           <a
             href="#waitlist"
             className={`whitespace-nowrap rounded-[14px] px-5 py-3 text-[15px] transition ${
-              solid || lightTop ? "bg-navy text-white hover:bg-navy-2" : "bg-white/95 text-ink hover:bg-white"
+              solid || lightTop || open ? "bg-navy text-white hover:bg-navy-2" : "bg-white/95 text-ink hover:bg-white"
             }`}
           >
             <span className="sm:hidden">Join</span>

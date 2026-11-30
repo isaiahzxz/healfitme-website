@@ -56,15 +56,15 @@ export function Includes() {
   }, [auto]);
 
   return (
-    <section ref={section} className="bg-white px-6 py-24 md:py-32">
+    <section ref={section} className="bg-white px-6 py-16 md:py-32">
       <div className="mx-auto max-w-[1150px]">
         <Reveal>
           <h2 className="display text-center text-[clamp(2.1rem,4.4vw,3.4rem)]">What does HealFitMe include?</h2>
         </Reveal>
 
-        <div className="mt-14 grid items-start gap-12 md:mt-20 md:grid-cols-[0.8fr_1fr] md:gap-16">
+        <div className="mt-8 grid items-start gap-8 md:mt-20 md:grid-cols-[0.8fr_1fr] md:gap-16">
           <Reveal className="md:sticky md:top-28">
-            <div className="mx-auto w-full max-w-[260px] rounded-[3rem] md:max-w-[320px] bg-[#111] p-[9px] shadow-[0_50px_100px_-40px_rgba(15,26,56,0.55)]">
+            <div className="mx-auto w-full max-w-[210px] rounded-[2.4rem] sm:max-w-[260px] sm:rounded-[3rem] md:max-w-[320px] bg-[#111] p-[9px] shadow-[0_50px_100px_-40px_rgba(15,26,56,0.55)]">
               <div className="relative aspect-[780/1688] overflow-hidden rounded-[2.5rem] bg-sky-2">
                 {ITEMS.map((it, i) => (
                   <Image
@@ -83,7 +83,7 @@ export function Includes() {
             </div>
           </Reveal>
 
-          <ul className="space-y-4">
+          <ul className="space-y-2.5 md:space-y-4">
             {ITEMS.map((it, i) => {
               const on = i === active;
               return (
@@ -95,14 +95,14 @@ export function Includes() {
                       setActive(i);
                       setAuto(false);
                     }}
-                    className={`block w-full rounded-[24px] border px-7 py-6 text-left transition duration-300 ${
+                    className={`block w-full rounded-[20px] border px-5 py-4 text-left md:rounded-[24px] md:px-7 md:py-6 transition duration-300 ${
                       on
                         ? "border-ink bg-sky-2/70"
                         : "border-ink/10 bg-white hover:border-ink/30"
                     }`}
                   >
-                    <span className="block text-[1.3rem] font-medium tracking-tight text-ink">{it.t}</span>
-                    <span className="mt-2.5 block text-[16px] leading-relaxed text-ink-soft">{it.d}</span>
+                    <span className="block text-[1.1rem] font-medium tracking-tight text-ink md:text-[1.3rem]">{it.t}</span>
+                    <span className={`mt-2 text-[15px] leading-relaxed text-ink-soft md:mt-2.5 md:block md:text-[16px] ${on ? "block" : "hidden"}`}>{it.d}</span>
                   </button>
                 </li>
               );

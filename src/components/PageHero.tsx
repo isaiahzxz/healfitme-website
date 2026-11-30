@@ -16,8 +16,8 @@ export function PageHero({
   return (
     <section className="relative isolate overflow-hidden bg-navy text-white">
       <div
-        className={`mx-auto max-w-6xl px-6 pb-24 pt-40 md:pb-32 md:pt-48 ${
-          children ? "grid items-center gap-14 md:grid-cols-[1.05fr_0.95fr]" : ""
+        className={`mx-auto max-w-6xl px-6 pb-14 pt-32 md:pb-32 md:pt-48 ${
+          children ? "grid items-center gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-14" : ""
         } ${center ? "text-center" : ""}`}
       >
         <div className={center ? "mx-auto max-w-3xl" : "max-w-xl"}>
@@ -28,7 +28,7 @@ export function PageHero({
             {title}
           </h1>
           <p
-            className="line-up mt-7 text-lg text-white/75 md:text-xl"
+            className="line-up mt-5 text-[17px] text-white/75 md:mt-7 md:text-xl"
             style={{ animationDelay: "0.3s" }}
           >
             {body}

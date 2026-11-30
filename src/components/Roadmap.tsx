@@ -13,7 +13,7 @@ const CARDS = [
 
 export function Roadmap() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#2b2b2d] px-4 pb-24 pt-24 text-white md:px-6 md:pb-28 md:pt-28">
+    <section className="relative isolate overflow-hidden bg-[#2b2b2d] px-4 pb-16 pt-16 text-white md:px-6 md:pb-28 md:pt-28">
       {/* Phones: the photo fills only the top of the section and fades into the background, so it isn't blown up. */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-20 h-[640px] md:inset-0 md:h-auto">
         <Image
@@ -52,20 +52,20 @@ export function Roadmap() {
           </a>
         </Reveal>
 
-        <div className="mt-20 md:mt-28 lg:pl-[22%]">
+        <div className="mt-14 md:mt-28 lg:pl-[22%]">
           <Reveal className="flex items-center gap-4">
-            <span className="grid h-16 w-16 place-items-center rounded-full bg-white font-serif text-[1.9rem] text-ink shadow-lg">
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-white font-serif text-[1.5rem] text-ink shadow-lg md:h-16 md:w-16 md:text-[1.9rem]">
               S
             </span>
-            <span className="text-[1.9rem] leading-none tracking-tight">Sam</span>
+            <span className="text-[1.6rem] leading-none tracking-tight md:text-[1.9rem]">Sam</span>
           </Reveal>
 
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <ul className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3 lg:gap-5">
             {CARDS.map((c, i) => (
               <Reveal key={c.t} delay={i * 60}>
-                <li className="h-full rounded-[28px] bg-white/20 px-7 py-6 ring-1 ring-white/20 backdrop-blur-xl">
-                  <h3 className="text-[1.5rem] font-medium leading-tight tracking-tight">{c.t}</h3>
-                  <ul className="mt-3 space-y-1 text-[17px] text-white/90">
+                <li className="h-full rounded-[20px] bg-white/20 px-4 py-4 ring-1 ring-white/20 backdrop-blur-xl md:rounded-[28px] md:px-7 md:py-6">
+                  <h3 className="text-[1.1rem] font-medium leading-tight tracking-tight md:text-[1.5rem]">{c.t}</h3>
+                  <ul className="mt-2 space-y-1 text-[13.5px] leading-snug text-white/90 md:mt-3 md:text-[17px]">
                     {c.items.map((it) => (
                       <li key={it}>+ {it}</li>
                     ))}
