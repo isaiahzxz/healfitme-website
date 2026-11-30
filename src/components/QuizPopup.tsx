@@ -356,7 +356,9 @@ function Signup({ answers, onDone }: { answers: QuizAnswers; onDone: (name: stri
           heardFromOther: data.get("heardFromOther"),
           company: data.get("company"),
           source: "quiz",
-          quiz: answers,
+          // Quiz answers can describe how someone's body feels, so they are only sent with explicit consent.
+          quiz: data.get("quizConsent") === "on" ? answers : undefined,
+          quizConsent: data.get("quizConsent") === "on",
         }),
       });
       const json = (await res.json()) as { status?: string; error?: string };
@@ -435,6 +437,18 @@ function Signup({ answers, onDone }: { answers: QuizAnswers; onDone: (name: stri
         <div className="absolute -left-[9999px]" aria-hidden="true">
           <input name="company" tabIndex={-1} autoComplete="off" />
         </div>
+
+        <label className="flex cursor-pointer items-start gap-3 rounded-[16px] bg-white/70 px-4 py-3 text-[14px] leading-snug text-ink ring-1 ring-black/[0.05]">
+          <input
+            type="checkbox"
+            name="quizConsent"
+            className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-[#111c3a]"
+          />
+          <span>
+            Save my quiz answers with my signup so HealFitMe can tailor my early access. They include how my body
+            feels after training. Optional.
+          </span>
+        </label>
 
         <p className="px-2 pt-2 text-center text-[13px] leading-relaxed text-ink-soft">
           By joining, you agree to our{" "}

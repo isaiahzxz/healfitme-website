@@ -49,7 +49,7 @@ export function parseEntry(
   const rawSource = typeof b.source === "string" ? b.source.trim() : "";
   const source = rawSource ? rawSource.slice(0, 40) : null;
 
-  return { ok: true, entry: { email, name, heardFrom, source, quiz: cleanQuiz(b.quiz) } };
+  return { ok: true, entry: { email, name, heardFrom, source, quiz: b.quizConsent === true ? cleanQuiz(b.quiz) : null } };
 }
 
 /**

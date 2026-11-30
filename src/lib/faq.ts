@@ -73,7 +73,7 @@ export const FAQS: FaqItem[] = [
     id: "data-waitlist",
     category: "data",
     q: "What do you do with my name and email?",
-    a: "We use them to tell you when early access opens and to share HealFitMe updates. We also keep your answer about where you heard of us, so we know what is working. Nothing else.",
+    a: "We use them to tell you when early access opens and to share HealFitMe updates. We also keep your answer about where you heard of us, so we know what is working, and your quiz answers only if you tick the box to save them. Nothing else.",
   },
   {
     id: "coach-who",
