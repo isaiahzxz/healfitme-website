@@ -14,7 +14,7 @@ export function PageHero({
 }) {
   const center = align === "center";
   return (
-    <section className="relative isolate overflow-hidden bg-navy text-white">
+    <section data-nav="dark" className="relative isolate overflow-hidden bg-navy text-white">
       <div
         className={`mx-auto max-w-6xl px-6 pb-14 pt-32 md:pb-32 md:pt-48 ${
           children ? "grid items-center gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-14" : ""

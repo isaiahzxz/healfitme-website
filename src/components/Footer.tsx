@@ -12,7 +12,7 @@ async function currentYear() {
 export async function Footer() {
   const year = await currentYear();
   return (
-    <footer id="waitlist" className="relative isolate overflow-hidden bg-navy text-white">
+    <footer data-nav="dark" id="waitlist" className="relative isolate overflow-hidden bg-navy text-white">
       {/* Phones: the photo sits at a normal size at the top and fades into navy, instead of being blown up to fill a tall footer. */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-20 h-[560px] md:inset-0 md:h-auto">
         <Image src="/images/reset.webp" alt="" fill sizes="100vw" className="object-cover object-[50%_30%]" />

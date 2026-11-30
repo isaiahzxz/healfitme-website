@@ -11,23 +11,47 @@ const LINKS = [
   { href: "/faq", label: "FAQ" },
 ];
 
+/** What the floating bar looks like: see-through over the hero, then dark or light glass. */
+type Tone = "clear" | "glass-dark" | "glass-light";
+
 export function Nav() {
   const pathname = usePathname();
-  const [solid, setSolid] = useState(false);
+  const [tone, setTone] = useState<Tone>("clear");
   const [openAt, setOpenAt] = useState<string | null>(null);
   // The mobile menu closes itself whenever the page changes.
   const open = openAt === pathname;
 
-  useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 60);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Pages with a light top (no photo or dark hero) need the solid bar from the start.
+  // Pages with a light top (no photo or dark hero) need the glass bar from the start.
   const lightTop = ["/sessions", "/privacy", "/terms"].some((p) => pathname.startsWith(p));
-  const dark = !solid && !open && !lightTop;
+
+  // Pick the glass tint from the section under the bar. Dark sections carry data-nav="dark".
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (window.scrollY <= 60 && !lightTop) return setTone("clear");
+      const bar = document.querySelector<HTMLElement>("nav[aria-label=Main]");
+      const y = bar ? bar.getBoundingClientRect().bottom - 8 : 80;
+      const under = document
+        .elementsFromPoint(window.innerWidth / 2, y)
+        .find((el) => !el.closest("header"));
+      setTone(under?.closest('[data-nav="dark"]') ? "glass-dark" : "glass-light");
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname, lightTop]);
+
+  const look: Tone = open ? "glass-light" : tone;
+  const lightText = look !== "glass-light";
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <a
@@ -38,10 +62,11 @@ export function Nav() {
         <span className="underline underline-offset-4">Join the waitlist for special perks</span>
       </a>
 
+      {/* Floating glass bar, like future.co: clear over the hero, frosted once you scroll. */}
       <nav
         aria-label="Main"
-        className={`flex items-center justify-between px-5 md:grid md:grid-cols-[1fr_auto_1fr] py-3 transition-colors duration-500 md:px-10 ${
-          solid || lightTop || open ? "bg-white text-ink" : "text-white"
+        className={`relative mx-2 mt-2 flex items-center justify-between rounded-[20px] px-4 py-2.5 transition-[background-color,box-shadow,color] duration-500 md:mx-6 md:mt-3 md:grid md:grid-cols-[1fr_auto_1fr] md:px-6 ${
+          look === "glass-light" ? "glass-bar text-ink" : look === "glass-dark" ? "glass-bar-dark text-white" : "text-white"
         }`}
       >
         {/* The mark sits in the far left corner, the word "HealFitMe" in the center (side by side on phones). */}
@@ -52,7 +77,7 @@ export function Nav() {
             width={231}
             height={114}
             preload
-            className={`h-[18px] w-auto justify-self-start md:col-start-1 ${dark ? "brightness-0 invert" : ""}`}
+            className={`h-[18px] w-auto justify-self-start md:col-start-1 ${lightText ? "brightness-0 invert" : ""}`}
           />
           <Image
             src="/images/logo-word.png"
@@ -60,7 +85,7 @@ export function Nav() {
             width={713}
             height={114}
             preload
-            className={`h-[18px] w-auto md:col-start-2 md:justify-self-center ${dark ? "brightness-0 invert" : ""}`}
+            className={`h-[18px] w-auto md:col-start-2 md:justify-self-center ${lightText ? "brightness-0 invert" : ""}`}
           />
         </Link>
 
@@ -84,7 +109,7 @@ export function Nav() {
           <a
             href="#waitlist"
             className={`whitespace-nowrap rounded-[14px] px-5 py-3 text-[15px] transition ${
-              solid || lightTop || open ? "bg-navy text-white hover:bg-navy-2" : "bg-white/95 text-ink hover:bg-white"
+              lightText ? "bg-white/95 text-ink hover:bg-white" : "bg-navy text-white hover:bg-navy-2"
             }`}
           >
             <span className="sm:hidden">Join</span>
@@ -105,7 +130,7 @@ export function Nav() {
       </nav>
 
       {open && (
-        <div className="unlock-pop mx-3 mt-1 rounded-[20px] bg-white p-3 text-ink shadow-xl md:hidden">
+        <div className="unlock-pop mx-2 mt-2 rounded-[20px] bg-white/90 p-3 backdrop-blur-xl text-ink shadow-xl md:hidden">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} className="block rounded-xl px-4 py-3 text-[17px] hover:bg-mist">
               {l.label}

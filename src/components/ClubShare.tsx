@@ -7,7 +7,7 @@ const CLUBS = ["Runners", "Athletes", "Gym & Strength", "Office workers", "Stude
 
 export function ClubShare() {
   return (
-    <section className="overflow-clip bg-black px-4 pt-10 text-white md:px-6 md:pt-16">
+    <section data-nav="dark" className="overflow-clip bg-black px-4 pt-10 text-white md:px-6 md:pt-16">
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
           <h2

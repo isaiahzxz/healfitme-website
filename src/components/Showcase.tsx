@@ -4,7 +4,7 @@ import { Reveal } from "./Reveal";
 
 export function Showcase() {
   return (
-    <section id="app" className="overflow-clip bg-black px-4 py-16 text-white md:px-6 md:py-32">
+    <section id="app" data-nav="dark" className="overflow-clip bg-black px-4 py-16 text-white md:px-6 md:py-32">
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
           <h2 className="display mx-auto max-w-[560px] text-center text-[clamp(2.1rem,4.4vw,3.4rem)]">

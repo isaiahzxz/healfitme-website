@@ -13,7 +13,7 @@ const CARDS = [
 
 export function Roadmap() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#2b2b2d] px-4 pb-16 pt-16 text-white md:px-6 md:pb-28 md:pt-28">
+    <section data-nav="dark" className="relative isolate overflow-hidden bg-[#2b2b2d] px-4 pb-16 pt-16 text-white md:px-6 md:pb-28 md:pt-28">
       {/* Phones: the photo fills only the top of the section and fades into the background, so it isn't blown up. */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-20 h-[640px] md:inset-0 md:h-auto">
         <Image

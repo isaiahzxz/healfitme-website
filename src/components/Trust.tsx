@@ -9,7 +9,7 @@ const POINTS = [
 
 export function Trust() {
   return (
-    <section className="bg-black px-6 py-16 text-white md:py-32">
+    <section data-nav="dark" className="bg-black px-6 py-16 text-white md:py-32">
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
           <h2 className="display max-w-[640px] text-[clamp(2.1rem,4.4vw,3.4rem)]">Built to keep your data yours</h2>
