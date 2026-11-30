@@ -222,29 +222,27 @@ details[open] > .faq-answer,
 /* The quiz card takes focus when it opens so keyboards land inside it; it shouldn't show a ring for that. */
 .quiz-card:focus-visible { outline: none; }
 
-/* Frosted glass nav bar (future.co style) */
+/* Frosted glass nav bar (future.co style: light blur, faint tint, bright edge) */
 .glass-bar {
-  background-color: rgba(255, 255, 255, 0.62);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
-  backdrop-filter: blur(18px) saturate(1.6);
+  background-color: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(8px) saturate(1.5);
+  backdrop-filter: blur(8px) saturate(1.5);
   box-shadow:
-    inset 1px 1px 1px 0 rgba(255, 255, 255, 0.6),
-    inset -1px -1px 1px 0 rgba(255, 255, 255, 0.3),
-    0 10px 30px -14px rgba(15, 26, 56, 0.25),
-    0 0 0 1px rgba(15, 26, 56, 0.06);
+    inset 1px 1px 1px 0 rgba(255, 255, 255, 0.7),
+    inset -1px -1px 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 24px -16px rgba(15, 26, 56, 0.25),
+    0 0 0 1px rgba(15, 26, 56, 0.05);
+}
+.glass-bar-dark {
+  background-color: rgba(255, 255, 255, 0.15);
+  -webkit-backdrop-filter: blur(7px) saturate(1.2);
+  backdrop-filter: blur(7px) saturate(1.2);
+  box-shadow:
+    inset 1px 1px 1px 0 rgba(255, 255, 255, 0.4),
+    inset -1px -1px 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-bar { background-color: rgba(255, 255, 255, 0.94); }
-}
-.glass-bar-dark {
-  background-color: rgba(28, 30, 38, 0.42);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  backdrop-filter: blur(18px) saturate(1.4);
-  box-shadow:
-    inset 1px 1px 1px 0 rgba(255, 255, 255, 0.22),
-    inset -1px -1px 1px 0 rgba(255, 255, 255, 0.1),
-    0 10px 30px -14px rgba(0, 0, 0, 0.5);
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-bar-dark { background-color: rgba(20, 22, 28, 0.92); }
+  .glass-bar-dark { background-color: rgba(20, 22, 28, 0.9); }
 }
