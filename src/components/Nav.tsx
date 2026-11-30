@@ -18,6 +18,9 @@ type Tone = "clear" | "glass-dark" | "glass-light";
 export function Nav() {
   const pathname = usePathname();
   const [tone, setTone] = useState<Tone>("clear");
+  // Which page the bar was hidden on; a new page always starts with the bar showing.
+  const [hiddenOn, setHiddenOn] = useState<string | null>(null);
+  const hidden = hiddenOn === pathname;
   const [openAt, setOpenAt] = useState<string | null>(null);
   // The mobile menu closes itself whenever the page changes.
   const open = openAt === pathname;
@@ -51,10 +54,30 @@ export function Nav() {
     };
   }, [pathname, lightTop]);
 
+  // Slide the bar away while scrolling down; bring it back on the first scroll up.
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastY;
+      if (y < 80) setHiddenOn(null);
+      else if (delta > 6) setHiddenOn(window.location.pathname);
+      else if (delta < -6) setHiddenOn(null);
+      if (Math.abs(delta) > 6) lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const look: Tone = open ? "glass-light" : tone;
   const lightText = look !== "glass-light";
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header
+      onFocusCapture={() => setHiddenOn(null)}
+      className={`fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        hidden && !open ? "-translate-y-[calc(100%+12px)]" : "translate-y-0"
+      }`}
+    >
       <a
         href="#waitlist"
         className="block bg-[linear-gradient(90deg,#f6f1ea,#e7ebf8)] px-4 py-2 text-center text-[13px] text-ink"
