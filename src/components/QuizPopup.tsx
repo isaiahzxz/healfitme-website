@@ -10,8 +10,7 @@ import { HEARD_FROM } from "@/lib/waitlist-goals";
 
 /** How long someone is on the site before the quiz appears. */
 const DELAY_MS = 18_000;
-/** After "Not now", wait this long before showing it again. */
-const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
+/** Set once the quiz has been shown in any way, so the automatic pop-up never appears twice. */
 const STORE_KEY = "hfm-quiz";
 export const JOINED_KEY = "hfm-joined";
 /** Fire this on window to open the quiz from a button. */
@@ -51,6 +50,8 @@ export function QuizPopup() {
   const card = useRef<HTMLDivElement>(null);
 
   const show = useCallback((how: "timer" | "button") => {
+    // Seen once is enough: after this the automatic pop-up stays away for good.
+    if (readStore(STORE_KEY) !== "done") writeStore(STORE_KEY, "seen");
     setStep({ kind: "intro" });
     setAnswers({});
     setOpen(true);
@@ -61,12 +62,12 @@ export function QuizPopup() {
   useEffect(() => {
     if (SKIP_PATHS.some((p) => pathname.startsWith(p))) return;
     if (readStore(JOINED_KEY)) return;
-    const stored = readStore(STORE_KEY);
-    if (stored === "done") return;
-    if (stored?.startsWith("snoozed:") && Date.now() - Number(stored.slice(8)) < SNOOZE_MS) return;
+    if (readStore(STORE_KEY)) return;
 
     let id = 0;
     const tryOpen = () => {
+      // Already opened from a "Find my plan" button while we were waiting.
+      if (readStore(STORE_KEY)) return;
       // Don't interrupt someone who is typing in a form.
       const el = document.activeElement;
       if (el && ["INPUT", "SELECT", "TEXTAREA"].includes(el.tagName)) {
@@ -86,10 +87,7 @@ export function QuizPopup() {
     return () => window.removeEventListener(OPEN_QUIZ_EVENT, onOpen);
   }, [show]);
 
-  const close = useCallback(() => {
-    setOpen(false);
-    if (step.kind !== "done") writeStore(STORE_KEY, `snoozed:${Date.now()}`);
-  }, [step.kind]);
+  const close = useCallback(() => setOpen(false), []);
 
   // Escape closes, the page behind doesn't scroll, focus moves into the card.
   useEffect(() => {

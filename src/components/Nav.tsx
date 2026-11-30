@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { OPEN_QUIZ_EVENT } from "./QuizPopup";
 
 const LINKS = [
   { href: "/product", label: "The app" },
@@ -106,15 +107,18 @@ export function Nav() {
               );
             })}
           </ul>
-          <a
-            href="#waitlist"
-            className={`whitespace-nowrap rounded-[14px] px-5 py-3 text-[15px] transition ${
+          <button
+            type="button"
+            onClick={() => {
+              setOpenAt(null);
+              window.dispatchEvent(new Event(OPEN_QUIZ_EVENT));
+            }}
+            className={`whitespace-nowrap rounded-[14px] px-4 py-3 text-[15px] transition sm:px-5 ${
               lightText ? "bg-white/95 text-ink hover:bg-white" : "bg-navy text-white hover:bg-navy-2"
             }`}
           >
-            <span className="sm:hidden">Join</span>
-            <span className="hidden sm:inline">Join the waitlist</span>
-          </a>
+            Find my plan
+          </button>
           <button
             type="button"
             className="grid h-10 w-10 place-items-center rounded-full md:hidden"
