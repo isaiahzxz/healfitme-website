@@ -144,12 +144,12 @@ const SECTIONS: LegalSection[] = [
           basis="Article 6(1)(a) together with the applicable Article 9 condition where special-category data is processed."
         />
         <p>
-          HealFitMe does not collect information simply because it is available. Data should be collected only where
-          it is required for a documented product purpose.
+          HealFitMe does not collect information simply because it is available. We collect data only where it is
+          required for a documented product purpose.
         </p>
         <p>
-          If this changes in the future, the necessity, purpose, legal basis, and privacy impact will be reassessed
-          before collection is introduced.
+          Before we collect any new kind of data, we first assess whether it is necessary, its purpose, its legal basis,
+          and its privacy impact.
         </p>
         <DataCard
           title="Apple Health"
@@ -163,7 +163,6 @@ const SECTIONS: LegalSection[] = [
                 heart rate, HRV, sleep quality, and active minutes are display-only where applicable and do not
                 themselves improve or determine the Recovery Score.
               </p>
-              <p>Only information actually used by the current scoring logic should be described as influencing the score.</p>
               <p>You control Apple Health permissions through Apple&apos;s settings.</p>
             </>
           }
@@ -188,8 +187,8 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <p>
-          Where HealFitMe processes special-category health information on the basis of consent, consent must be
-          explicit and appropriately recorded.
+          Where HealFitMe processes special-category health information on the basis of consent, we ask for your
+          explicit consent and keep a record of it.
         </p>
         <p>HealFitMe separates required processing from optional functionality where technically possible.</p>
         <p>
@@ -225,13 +224,13 @@ const SECTIONS: LegalSection[] = [
         <p>The current AI provider is Anthropic&apos;s Claude service.</p>
         <p>Where used, Anthropic acts as a processor subject to the applicable contractual arrangements.</p>
         <h3 className="pt-2 font-medium text-ink">Information sent to the AI provider</h3>
-        <p>Only information required for the AI personalization function should be sent.</p>
+        <p>We send only the information the AI needs to personalize your recommendation.</p>
         <p>
-          Depending on the current implementation, this may include relevant recovery scores, check-in information,
+          This may include relevant recovery scores, check-in information,
           activities, preferences, available time, equipment, relevant recovery areas, and recent session information.
         </p>
-        <h3 className="pt-2 font-medium text-ink">Information not intentionally sent</h3>
-        <p>HealFitMe should not intentionally send unnecessary direct identifiers such as:</p>
+        <h3 className="pt-2 font-medium text-ink">Information we do not send</h3>
+        <p>We do not send direct identifiers or unnecessary information, such as:</p>
         <List>
           <li>Name</li>
           <li>Email address</li>
@@ -239,11 +238,11 @@ const SECTIONS: LegalSection[] = [
           <li>Raw Apple Health readings</li>
           <li>Unnecessary account information</li>
         </List>
-        <p>The system should minimize information before sending it to the AI provider.</p>
+        <p>We minimize the information before it is sent to the AI provider.</p>
         <h3 className="pt-2 font-medium text-ink">Optional AI</h3>
         <p>
-          If AI-assisted personalization is an optional feature, it should remain disabled unless the user has provided
-          the required consent.
+          AI-assisted personalization is optional. It stays off unless you have given the required consent, and you can
+          turn it off at any time.
         </p>
         <p>If AI is unavailable or fails validation, HealFitMe may use predefined rules instead.</p>
         <p>AI output may be inaccurate or unsuitable and is not medical advice.</p>
@@ -259,8 +258,7 @@ const SECTIONS: LegalSection[] = [
         <p>Users may choose to join a community and may choose whether to share certain recovery-related information.</p>
         <p>Community content can potentially reveal health or activity information.</p>
         <p>
-          Users should therefore only share information they are comfortable making available to other community
-          members.
+          Only share information you are comfortable making available to other community members.
         </p>
         <p>Community functionality may include:</p>
         <List>
@@ -278,10 +276,9 @@ const SECTIONS: LegalSection[] = [
         <p>When a user reports content, HealFitMe may retain information needed to investigate and moderate the report.</p>
         <p>Reports may contain copies of potentially sensitive content.</p>
         <p>
-          Reports should be retained only for the period necessary for moderation, safety, legal obligations, and
-          legitimate dispute handling.
+          We keep reports only for as long as necessary for moderation, safety, legal obligations, and legitimate dispute
+          handling.
         </p>
-        <p>The exact automated purge schedule remains subject to implementation verification.</p>
       </>
     ),
   },
@@ -328,8 +325,8 @@ const SECTIONS: LegalSection[] = [
       <>
         <p>Some service providers may process personal data outside the EEA or UK.</p>
         <p>
-          Before relying on a particular transfer mechanism, HealFitMe must verify the applicable contractual and legal
-          safeguards for that provider.
+          Before relying on a transfer mechanism, we check the contractual and legal safeguards in place for that
+          provider.
         </p>
         <p>Depending on the provider and circumstances, safeguards may include:</p>
         <List>
@@ -339,7 +336,7 @@ const SECTIONS: LegalSection[] = [
           <li>UK Addendum where applicable</li>
           <li>Additional technical or organizational safeguards</li>
         </List>
-        <p>The final transfer register will document the mechanism applicable to each relevant provider.</p>
+        <p>You can email us to ask which safeguard applies to a specific provider.</p>
       </>
     ),
   },
@@ -361,8 +358,8 @@ const SECTIONS: LegalSection[] = [
           </li>
           <li>
             <B>Individual entries:</B> the current MVP does not provide a separate in-app deletion control for every
-            historical entry. Users may contact HealFitMe to request deletion or correction of individual data. This
-            functionality is being reviewed as part of the GDPR remediation process.
+            historical entry. You can contact us to request deletion or correction of individual data, and we are working on
+            adding this to the App.
           </li>
           <li>
             <B>Community information:</B> community data is handled according to the applicable community and deletion
@@ -370,17 +367,15 @@ const SECTIONS: LegalSection[] = [
           </li>
           <li>
             <B>Reports:</B> reports may need to remain available temporarily for moderation, safety, disputes, or legal
-            purposes. The final automated purge process must be verified against the production implementation before
-            the retention statement is treated as final.
+            purposes. They are deleted once they are no longer needed for those purposes.
           </li>
           <li>
             <B>Technical and security logs:</B> technical and authentication logs may be retained according to the
-            settings of the relevant infrastructure providers. Final retention periods will be documented in the
-            retention register.
+            settings of the relevant infrastructure providers.
           </li>
           <li>
             <B>Backups:</B> backups may retain information for a limited period after account deletion according to the
-            applicable provider&apos;s backup lifecycle. HealFitMe will document the relevant backup retention periods.
+            applicable provider&apos;s backup lifecycle.
           </li>
           <li>
             <B>Inactive accounts:</B> if an account remains inactive for 24 consecutive months, we may automatically
@@ -388,6 +383,7 @@ const SECTIONS: LegalSection[] = [
             we will provide a 30 day advance warning before deletion.
           </li>
         </List>
+        <p>You can email us to ask for the current retention period for any type of data.</p>
       </>
     ),
   },
@@ -407,7 +403,7 @@ const SECTIONS: LegalSection[] = [
         </List>
         <p>where retention is necessary and legally permitted.</p>
         <p>HealFitMe does not restore deleted account data into an active account.</p>
-        <p>Derived information must also be considered when processing deletion requests.</p>
+        <p>When we delete your data, we also delete information derived from it, such as your Recovery scores.</p>
       </>
     ),
   },
@@ -446,10 +442,7 @@ const SECTIONS: LegalSection[] = [
         <p>It is not intended to make decisions with legal or similarly significant effects on users.</p>
         <p>Users remain free to ignore a recommendation.</p>
         <p>The recommendation system does not diagnose medical conditions.</p>
-        <p>
-          The final assessment of GDPR Article 22 applicability will be maintained in HealFitMe&apos;s DPIA and privacy
-          documentation.
-        </p>
+        <p>You can ask for a person to review a recommendation by emailing us.</p>
       </>
     ),
   },
@@ -530,10 +523,13 @@ const SECTIONS: LegalSection[] = [
       <>
         <p>HealFitMe does not currently sell personal data.</p>
         <p>The current product does not use personal data for cross-context behavioral advertising.</p>
-        <p>The current MVP does not intentionally include advertising trackers or analytics tools.</p>
         <p>
-          If non-essential tracking or analytics is introduced, the privacy documentation and applicable consent
-          requirements will be reviewed before implementation.
+          The App does not include advertising trackers or analytics tools. The website uses anonymous, cookieless visit
+          statistics, as described in section 19.
+        </p>
+        <p>
+          If we add non-essential tracking or analytics, we will update this Privacy Policy first and ask for your
+          consent where required.
         </p>
       </>
     ),
