@@ -89,7 +89,7 @@ export function Nav() {
       {/* Floating glass bar, like future.co: clear over the hero, frosted once you scroll. */}
       <nav
         aria-label="Main"
-        className={`relative mx-2 mt-2 flex items-center justify-between rounded-[20px] px-4 py-2.5 transition-[background-color,box-shadow,color] duration-500 md:mx-6 md:mt-3 md:grid md:grid-cols-[1fr_auto_1fr] md:px-6 ${
+        className={`relative mx-2 mt-2 flex md:mx-auto md:w-[calc(100%-3rem)] md:max-w-[1040px] items-center justify-between rounded-[20px] px-4 py-2.5 transition-[background-color,box-shadow,color] duration-500 md:mt-3 md:grid md:grid-cols-[1fr_auto_1fr] md:px-6 ${
           look === "glass-light" ? "glass-bar text-ink" : look === "glass-dark" ? "glass-bar-dark text-white" : "text-white"
         }`}
       >
@@ -113,7 +113,7 @@ export function Nav() {
           />
         </Link>
 
-        <div className="flex items-center justify-self-end gap-1 md:col-start-3 md:gap-8">
+        <div className="flex items-center justify-self-end gap-1 md:col-start-3 md:gap-6">
           <ul className="hidden items-center gap-8 text-[16px] md:flex">
             {LINKS.map((l) => {
               const active = pathname === l.href;
