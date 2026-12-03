@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { QuizPopup } from "@/components/QuizPopup";
+import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const font = Inter_Tight({
@@ -11,19 +12,35 @@ const font = Inter_Tight({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://healfitme.com";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "HealFitMe | Know how recovered you are, every morning",
-  description:
-    "HealFitMe is an iPhone app for people who train. Get a Recovery score out of 100 each morning and one thing to do today. Join the waitlist.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "recovery app",
+    "personalized recovery",
+    "recovery score",
+    "workout recovery",
+    "mobility and stretching",
+    "post-workout recovery",
+    "guided recovery sessions",
+    "iPhone fitness app",
+  ],
+  authors: [{ name: "HealFitMe" }],
+  creator: "HealFitMe",
   openGraph: {
-    title: "HealFitMe | Know how recovered you are, every morning",
-    description:
-      "A Recovery score out of 100 each morning and one thing to do today. Coming soon to iOS.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    siteName: SITE_NAME,
+    locale: "en_US",
     type: "website",
+    images: [OG_IMAGE],
   },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION, images: [OG_IMAGE.url] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {

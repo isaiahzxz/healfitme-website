@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import type { ReactNode } from "react";
 import { Email, LegalPage, List, type LegalSection } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | HealFitMe",
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy",
   description:
-    "What personal data HealFitMe processes, why, who receives it, how long we keep it, and the rights available to you.",
-};
+    "How HealFitMe handles your personal and health data: what we process, why, who receives it, how long we keep it, and your rights under GDPR and US privacy laws.",
+  path: "/privacy",
+});
 
 const B = ({ children }: { children: ReactNode }) => <strong className="font-medium text-ink">{children}</strong>;
 

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { CATEGORIES } from "@/lib/sessions";
 
-export const metadata: Metadata = {
-  title: "Browse sessions | HealFitMe",
+export const metadata: Metadata = pageMetadata({
+  title: "Guided Recovery Sessions",
   description:
-    "Browse HealFitMe guided recovery sessions: mobility and stretching, post-training recovery, tired days, short sessions, breathwork, specific needs and sport-specific recovery.",
-};
+    "Browse HealFitMe guided recovery sessions: mobility and stretching, post-workout recovery, low-energy days, 3 to 15 minute sessions, breathwork, tight or sore areas, and sport-specific recovery.",
+  path: "/sessions",
+});
 
 export default function SessionsPage() {
   return (
@@ -29,6 +31,7 @@ export default function SessionsPage() {
                 <div className="mt-4 flex justify-end">
                   <Link
                     href={`/sessions/${c.slug}`}
+                    aria-label={`View ${c.name} sessions`}
                     className="rounded-full bg-white px-5 py-2.5 text-[15px] font-medium shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] ring-1 ring-black/[0.05] transition hover:bg-ink hover:text-white"
                   >
                     View sessions

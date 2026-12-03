@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { Email, LegalPage, List, type LegalSection } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions | HealFitMe",
-  description: "The terms for using the HealFitMe app.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Terms & Conditions",
+  description:
+    "The terms for using the HealFitMe recovery app: who can use it, subscriptions and refunds, health disclaimer, community rules, AI features, liability and governing law.",
+  path: "/terms",
+});
 
 const SECTIONS: LegalSection[] = [
   {

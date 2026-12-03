@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Image from "next/image";
 import { ArrowLink } from "@/components/ArrowLink";
 import { PageHero } from "@/components/PageHero";
 import { PhoneVideo } from "@/components/PhoneVideo";
 import { Reveal } from "@/components/Reveal";
 
-export const metadata: Metadata = {
-  title: "The app | HealFitMe",
+export const metadata: Metadata = pageMetadata({
+  title: "The App: Recovery Score, Daily Missions & Clubs",
   description:
-    "Every part of the HealFitMe iPhone app: the setup, Home, your Recovery score, the daily mission, guided sessions, Stats, Club and Profile.",
-};
+    "See every part of the HealFitMe iPhone app: a quick morning check-in, your Recovery score out of 100, one guided recovery mission a day, stats, clubs and your profile.",
+  path: "/product",
+});
 
 interface Area {
   id: string;

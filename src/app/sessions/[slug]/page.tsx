@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/Reveal";
 import { SessionTypes } from "@/components/SessionTypes";
+import { JsonLd } from "@/components/JsonLd";
 import { CATEGORIES, getCategory } from "@/lib/sessions";
+import { pageMetadata, SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ slug: c.slug }));
@@ -14,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const c = getCategory(slug);
   if (!c) return {};
-  return { title: `${c.title} | HealFitMe`, description: c.description };
+  return pageMetadata({ title: c.title, description: c.description, path: `/sessions/${c.slug}` });
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -22,8 +24,30 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const c = getCategory(slug);
   if (!c) notFound();
 
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Sessions", item: `${SITE_URL}/sessions` },
+        { "@type": "ListItem", position: 3, name: c.name, item: `${SITE_URL}/sessions/${c.slug}` },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: c.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
+
   return (
     <main className="bg-[#f3f3f3] px-5 pb-16 pt-28 text-ink md:px-6 md:pb-28 md:pt-44">
+      <JsonLd data={structuredData} />
       <div className="mx-auto max-w-[1200px]">
         <nav aria-label="Breadcrumb" className="text-[16px]">
           <Link href="/sessions" className="text-ink-soft transition hover:text-ink">

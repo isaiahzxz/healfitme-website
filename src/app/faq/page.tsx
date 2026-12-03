@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { ArrowLink } from "@/components/ArrowLink";
 import { FaqExplorer } from "@/components/faq/FaqExplorer";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { FAQS } from "@/lib/faq";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "FAQ | HealFitMe",
+export const metadata: Metadata = pageMetadata({
+  title: "FAQ",
   description:
-    "Answers about HealFitMe: how the recovery score works, whether you need a wearable, what the sessions are, your data, the waitlist and pricing.",
-};
+    "Answers about HealFitMe: how the Recovery score works, whether you need a wearable, what the guided sessions are, how your data is handled, the waitlist and pricing.",
+  path: "/faq",
+});
 
 export default function FaqPage() {
   // Structured data so search engines can show these as rich answers.
@@ -25,10 +28,7 @@ export default function FaqPage() {
 
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={jsonLd} />
 
       <PageHero
         align="center"
