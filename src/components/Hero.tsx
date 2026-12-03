@@ -34,7 +34,7 @@ export function Hero() {
           fill
           preload
           sizes="100vw"
-          className="hero-image object-cover object-[58%_40%] md:object-[50%_35%]"
+          className="hero-image object-cover object-[50%_50%] md:object-[100%_55%]"
         />
       </div>
       <div
