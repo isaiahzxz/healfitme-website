@@ -34,12 +34,12 @@ export function Hero() {
           fill
           preload
           sizes="100vw"
-          className="hero-image object-cover object-[70%_50%]"
+          className="hero-image object-cover object-[58%_40%] md:object-[50%_35%]"
         />
       </div>
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.25)_0%,rgba(0,0,0,0.18)_40%,rgba(0,0,0,0.65)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.3)_0%,rgba(0,0,0,0.15)_35%,rgba(0,0,0,0.7)_100%)] md:bg-[linear-gradient(180deg,rgba(0,0,0,0.25)_0%,rgba(0,0,0,0.1)_35%,rgba(0,0,0,0.6)_100%),linear-gradient(90deg,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0)_60%)]"
       />
 
       <div className="mx-auto w-full max-w-[956px] px-6 pb-10 md:pb-20">
