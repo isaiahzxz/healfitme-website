@@ -29,7 +29,7 @@ export function Hero() {
     <section data-nav="dark" id="top" className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-black text-white">
       <div ref={photo} className="absolute inset-0 -z-20 will-change-transform">
         <Image
-          src="/images/hero.webp"
+          src="/images/hero-stretch.webp"
           alt=""
           fill
           preload

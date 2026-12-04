@@ -20,7 +20,7 @@ export const SITE_DESCRIPTION =
 
 /** Social preview image shown when a page is shared (1200x630). */
 export const OG_IMAGE = {
-  url: "/og/healfitme.jpg",
+  url: "/og/healfitme-v2.jpg",
   width: 1200,
   height: 630,
   alt: "HealFitMe: Recovery Made Personal. A personalized recovery app for iPhone.",
