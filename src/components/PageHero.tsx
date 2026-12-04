@@ -18,15 +18,15 @@ export function PageHero({
   const center = align === "center";
   return (
     <section data-nav="dark" className={`relative isolate overflow-hidden text-white ${
-        tone === "app" ? "bg-[linear-gradient(180deg,#1e51c8_0%,#2460e4_100%)]" : "bg-navy"
+        tone === "app" ? "bg-[linear-gradient(180deg,#1e51c8_0%,#2460e4_42%,#eef4ff_80%,#ffffff_100%)]" : "bg-navy"
       }`}
     >
       <div
         className={`mx-auto max-w-6xl px-6 pb-14 pt-32 md:pb-32 md:pt-48 ${
-          children ? "grid items-center gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-14" : ""
+          children ? `grid ${tone === "app" ? "items-start" : "items-center"} gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-14` : ""
         } ${center ? "text-center" : ""}`}
       >
-        <div className={center ? "mx-auto max-w-3xl" : "max-w-xl"}>
+        <div className={`${center ? "mx-auto max-w-3xl" : "max-w-xl"} ${tone === "app" ? "md:pt-14" : ""}`}>
           <h1
             className="display line-up text-[clamp(2.4rem,5vw,4rem)]"
             style={{ animationDelay: "0.15s" }}
