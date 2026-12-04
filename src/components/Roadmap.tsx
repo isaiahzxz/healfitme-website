@@ -42,7 +42,7 @@ export function Roadmap() {
           </h2>
           <p className="mt-6 max-w-[720px] text-[clamp(1.1rem,1.7vw,1.5rem)] leading-snug text-white/90">
             Recovery works best when it&apos;s made for you. Setup takes about a minute, and your answers shape
-            every mission. Change them whenever your training does.
+            every mission. Change them whenever your routine does.
           </p>
           <a
             href="#waitlist"
@@ -62,16 +62,14 @@ export function Roadmap() {
 
           <ul className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3 lg:gap-5">
             {CARDS.map((c, i) => (
-              <Reveal key={c.t} delay={i * 60}>
-                <li className="h-full rounded-[20px] bg-white/20 px-4 py-4 ring-1 ring-white/20 backdrop-blur-xl md:rounded-[28px] md:px-7 md:py-6">
+              <Reveal as="li" key={c.t} delay={i * 60} className="h-full rounded-[20px] bg-white/20 px-4 py-4 ring-1 ring-white/20 backdrop-blur-xl md:rounded-[28px] md:px-7 md:py-6">
                   <h3 className="text-[1.1rem] font-medium leading-tight tracking-tight md:text-[1.5rem]">{c.t}</h3>
                   <ul className="mt-2 space-y-1 text-[13.5px] leading-snug text-white/90 md:mt-3 md:text-[17px]">
                     {c.items.map((it) => (
                       <li key={it}>+ {it}</li>
                     ))}
                   </ul>
-                </li>
-              </Reveal>
+                </Reveal>
             ))}
           </ul>
         </div>

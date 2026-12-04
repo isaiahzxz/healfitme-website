@@ -50,7 +50,7 @@ export function Hero() {
           className="line-up mt-4 max-w-xl text-[clamp(1.05rem,1.6vw,1.25rem)] text-white/90"
           style={{ animationDelay: "0.3s" }}
         >
-          HealFitMe is an iPhone app for people who train. Get a Recovery score out of 100 and one thing to do today.
+          A recovery app for everyone, from athletes to desk workers. Check in each morning, get a Recovery score out of 100, and one guided session to do today.
         </p>
         <div className="line-up mt-7 grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3" style={{ animationDelay: "0.45s" }}>
           <button

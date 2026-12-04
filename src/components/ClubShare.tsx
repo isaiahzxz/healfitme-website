@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Reveal } from "./Reveal";
 import { RotatingWord } from "./RotatingWord";
 
-const WHO = ["club", "friends", "teammates", "fellow athletes", "running crew", "gym buddies"] as const;
+const WHO = ["club", "friends", "coworkers", "teammates", "running crew", "classmates", "gym buddies"] as const;
 const CLUBS = ["Runners", "Athletes", "Gym & Strength", "Office workers", "Students", "Adventurers & travelers"];
 
 export function ClubShare() {

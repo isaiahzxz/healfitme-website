@@ -16,12 +16,10 @@ export function Trust() {
         </Reveal>
         <ul className="mt-8 grid gap-x-8 gap-y-6 md:mt-14 md:gap-y-10 md:grid-cols-2 lg:grid-cols-4">
           {POINTS.map((p, i) => (
-            <Reveal key={p.t} delay={i * 70}>
-              <li className="border-t border-white/20 pt-4 md:pt-5">
+            <Reveal as="li" key={p.t} delay={i * 70} className="border-t border-white/20 pt-4 md:pt-5">
                 <h3 className="text-[1.25rem] leading-[1.15] tracking-[-0.3px] md:text-[1.5rem]">{p.t}</h3>
                 <p className="mt-2 text-[15px] leading-snug text-white/70 md:mt-3 md:text-[16px]">{p.d}</p>
-              </li>
-            </Reveal>
+              </Reveal>
           ))}
         </ul>
         <Reveal>

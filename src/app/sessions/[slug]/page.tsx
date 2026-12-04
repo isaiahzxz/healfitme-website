@@ -75,8 +75,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           <h2 className="display text-[clamp(1.9rem,3.2vw,2.6rem)]">Sessions</h2>
           <ul className="mt-6 grid gap-4 md:mt-9 md:gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {c.sessions.map((s, i) => (
-              <Reveal key={s.title} delay={i * 70}>
-                <li className="relative aspect-[4/3] overflow-hidden rounded-[28px] sm:aspect-square sm:rounded-[32px] shadow-[0_24px_50px_-30px_rgba(0,0,0,0.45)]">
+              <Reveal as="li" key={s.title} delay={i * 70} className="relative aspect-[4/3] overflow-hidden rounded-[28px] sm:aspect-square sm:rounded-[32px] shadow-[0_24px_50px_-30px_rgba(0,0,0,0.45)]">
                   <Image
                     src={`/images/sessions/${s.img}.webp`}
                     alt=""
@@ -90,8 +89,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
                       {s.minutes} min · {c.label} · {s.kit}
                     </p>
                   </div>
-                </li>
-              </Reveal>
+                </Reveal>
             ))}
           </ul>
         </section>

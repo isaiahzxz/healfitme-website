@@ -3,17 +3,17 @@
 export const QUIZ = [
   {
     id: "sport",
-    q: "What do you train most?",
-    options: ["Running", "Gym & strength", "Team sports", "Cycling or swimming", "A bit of everything"],
+    q: "What does your week look like?",
+    options: ["Running", "Gym & strength", "Team sports", "Cycling or swimming", "A desk job, light activity", "Just getting started"],
   },
   {
     id: "days",
-    q: "How many days a week do you train?",
+    q: "How many days a week are you active?",
     options: ["1–2 days", "3–4 days", "5 or more"],
   },
   {
     id: "area",
-    q: "Where do you feel it most after training?",
+    q: "Where do you feel it most?",
     options: ["Legs", "Hips & lower back", "Shoulders & neck", "All over"],
   },
   {
@@ -24,7 +24,7 @@ export const QUIZ = [
   {
     id: "goal",
     q: "What do you want most from recovery?",
-    options: ["Less soreness", "Move more freely", "Train more consistently", "Better sleep and energy"],
+    options: ["Less soreness", "Move more freely", "Stay consistent", "Better sleep and energy"],
   },
 ] as const;
 
@@ -43,6 +43,8 @@ const SPORT_SESSION: Record<string, string> = {
   "Team sports": "Post-Sports Recovery",
   "Cycling or swimming": "Cyclist & Swimmer Recovery",
   "A bit of everything": "Post-Workout Recovery",
+  "A desk job, light activity": "Desk Recovery",
+  "Just getting started": "Gentle Mobility",
 };
 
 const AREA_SESSION: Record<string, string> = {
@@ -55,8 +57,14 @@ const AREA_SESSION: Record<string, string> = {
 const GOAL_SESSION: Record<string, string> = {
   "Less soreness": "Active Recovery",
   "Move more freely": "Gentle Mobility",
-  "Train more consistently": "Quick Morning Recovery",
+  "Stay consistent": "Quick Morning Recovery",
   "Better sleep and energy": "Bedtime Wind-Down",
+};
+
+const HEADLINE_FOCUS: Record<string, string> = {
+  "A bit of everything": "your week",
+  "A desk job, light activity": "your workday",
+  "Just getting started": "a fresh start",
 };
 
 /** Turns quiz answers into a short example plan. */
@@ -68,10 +76,10 @@ export function buildPlan(a: QuizAnswers): Plan {
   const focus = area === "All over" ? "full-body" : area.toLowerCase();
 
   return {
-    headline: `${minutes} minutes a day, built around ${sport === "A bit of everything" ? "your training" : sport.toLowerCase()}`,
+    headline: `${minutes} minutes a day, built around ${HEADLINE_FOCUS[sport] ?? sport.toLowerCase()}`,
     summary: `A morning check-in, a Recovery score, and one ${minutes}-minute session a day with a focus on ${focus}. Aimed at: ${goal.toLowerCase()}.`,
     sessions: [
-      { title: SPORT_SESSION[sport] ?? "Post-Workout Recovery", minutes, when: "After training days" },
+      { title: SPORT_SESSION[sport] ?? "Post-Workout Recovery", minutes, when: sport === "A desk job, light activity" ? "Midway through your day" : sport === "Just getting started" ? "Any day" : "After active days" },
       { title: AREA_SESSION[area] ?? "Full-Body Mobility", minutes, when: "When you feel tight" },
       { title: GOAL_SESSION[goal] ?? "Active Recovery", minutes: Math.min(minutes, 10), when: "Rest days" },
     ],

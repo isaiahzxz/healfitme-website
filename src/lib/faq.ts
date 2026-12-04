@@ -19,13 +19,31 @@ export const FAQS: FaqItem[] = [
     id: "what",
     category: "basics",
     q: "What is HealFitMe?",
-    a: "An iPhone app for people who train. Each morning it tells you how recovered you are as a score out of 100, and gives you one workout or recovery task to do that day.",
+    a: "A recovery app for iPhone, for everyone who wants to feel and move better, not only athletes. Each morning it tells you how recovered you are as a score out of 100, and gives you one guided recovery session to do that day.",
+  },
+  {
+    id: "compare",
+    category: "basics",
+    q: "How is HealFitMe different from WHOOP, Oura and other trackers?",
+    a: "Wearable trackers need their own band, ring or watch, and mostly give you scores and data about your body. HealFitMe needs no wearable: a quick morning check-in on your iPhone is enough. It gives you a Recovery score and one guided coach video to do that day. If you already have a wearable, you can connect it through Apple Health and HealFitMe uses your sleep, HRV and steps too.",
+  },
+  {
+    id: "videos",
+    category: "basics",
+    q: "Does HealFitMe give videos?",
+    a: "Yes. Every day you get one guided coach video, from 3 to 15 minutes, picked for your score, your body, your kit and your time. Sessions cover mobility and stretching, recovery after training, tired days, breathwork, tight or sore areas and specific sports.",
+  },
+  {
+    id: "who",
+    category: "basics",
+    q: "Is HealFitMe only for athletes?",
+    a: "No. HealFitMe is for anyone who wants to recover better: athletes and runners, gym-goers, desk workers, students, busy parents and people just getting started. Sessions start at 3 minutes and need no fitness level.",
   },
   {
     id: "wearable",
     category: "basics",
     q: "Do I need a wearable?",
-    a: "No. The morning check-in works on its own. If you connect Apple Health, an Apple Watch, WHOOP, Oura or Garmin can share sleep, HRV, resting heart rate and steps, and a few Stats cards, such as sleep quality and training load, appear only with a connected wearable.",
+    a: "No, you don't need one. The morning check-in on your iPhone works on its own. If you connect Apple Health, an Apple Watch, WHOOP, Oura or Garmin can share sleep, HRV, resting heart rate and steps, and a few Stats cards, such as sleep quality and training load, appear only with a connected wearable.",
   },
   {
     id: "score",

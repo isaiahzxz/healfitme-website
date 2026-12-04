@@ -18,14 +18,13 @@ export default function SessionsPage() {
         <Reveal>
           <h1 className="display text-[30px] leading-[1.15] md:text-[34px]">Browse sessions</h1>
           <p className="mt-3 text-[16px] font-medium leading-snug text-ink md:text-[17px]">
-            Explore session categories to find recovery that matches your training, your time and your kit.
+            Explore session categories to find recovery that matches your day, your time and your kit.
           </p>
         </Reveal>
 
         <ul className="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 md:gap-x-8 md:gap-y-6">
           {CATEGORIES.map((c, i) => (
-            <Reveal key={c.slug} delay={(i % 2) * 70}>
-              <li className="flex h-full flex-col rounded-[20px] bg-[#f8f8f8] px-4 py-[18px] shadow-[0_1px_0_rgba(0,0,0,0.03),0_18px_40px_-30px_rgba(0,0,0,0.25)] ring-1 ring-black/[0.04]">
+            <Reveal as="li" key={c.slug} delay={(i % 2) * 70} className="flex h-full flex-col rounded-[20px] bg-[#f8f8f8] px-4 py-[18px] shadow-[0_1px_0_rgba(0,0,0,0.03),0_18px_40px_-30px_rgba(0,0,0,0.25)] ring-1 ring-black/[0.04]">
                 <h2 className="text-[18px] font-medium leading-snug">{c.name}</h2>
                 <p className="mt-1 flex-1 text-[16px] leading-snug text-ink-soft md:text-[17px]">{c.short}</p>
                 <div className="mt-4 flex justify-end">
@@ -37,8 +36,7 @@ export default function SessionsPage() {
                     View sessions
                   </Link>
                 </div>
-              </li>
-            </Reveal>
+              </Reveal>
           ))}
         </ul>
 

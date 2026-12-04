@@ -8,7 +8,7 @@ export function Showcase() {
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
           <h2 className="display mx-auto max-w-[560px] text-center text-[clamp(2.1rem,4.4vw,3.4rem)]">
-            Recover well, train better
+            Recover well, feel better
           </h2>
         </Reveal>
 

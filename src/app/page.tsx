@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { ClubShare } from "@/components/ClubShare";
+import { Compare } from "@/components/Compare";
 import { Faq } from "@/components/Faq";
+import { ForEveryone } from "@/components/ForEveryone";
 import { Hero } from "@/components/Hero";
 import { Roadmap } from "@/components/Roadmap";
 import { Includes } from "@/components/Includes";
@@ -49,9 +51,11 @@ export default function Home() {
       <JsonLd data={structuredData} />
       <Hero />
       <Showcase />
+      <ForEveryone />
       <ClubShare />
       <Roadmap />
       <Includes />
+      <Compare />
       <Trust />
       <Faq />
     </main>
