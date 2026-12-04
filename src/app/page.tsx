@@ -9,7 +9,6 @@ import { Hero } from "@/components/Hero";
 import { Roadmap } from "@/components/Roadmap";
 import { Includes } from "@/components/Includes";
 import { Showcase } from "@/components/Showcase";
-import { Trust } from "@/components/Trust";
 
 export const metadata: Metadata = pageMetadata({ description: SITE_DESCRIPTION, path: "/" });
 
@@ -56,7 +55,6 @@ export default function Home() {
       <Roadmap />
       <Includes />
       <Compare />
-      <Trust />
       <Faq />
     </main>
   );
