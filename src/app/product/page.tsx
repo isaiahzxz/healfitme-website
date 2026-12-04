@@ -86,6 +86,7 @@ export default function ProductPage() {
       <PageHero
         title="What you see when you open HealFitMe"
         body="A Recovery score, a quick check-in and one mission a day."
+        tone="app"
       >
         <div className="mx-auto w-full max-w-[230px] md:max-w-[290px]">
           <PhoneVideo
