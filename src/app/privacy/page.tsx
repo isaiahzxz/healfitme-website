@@ -304,6 +304,10 @@ const SECTIONS: LegalSection[] = [
             <B>RevenueCat:</B> subscription and in-app purchase management infrastructure used as part of the MVP.
           </li>
           <li>
+            <B>PostHog, Inc.</B> (United States): receives crash reports, if you turn them on, and problem reports you
+            choose to send. See section 20.
+          </li>
+          <li>
             <B>Expo / EAS:</B> application build, delivery, and related infrastructure.
           </li>
           <li>
@@ -338,6 +342,10 @@ const SECTIONS: LegalSection[] = [
           <li>UK Addendum where applicable</li>
           <li>Additional technical or organizational safeguards</li>
         </List>
+        <p>
+          PostHog, Inc., which receives crash reports and problem reports (section 20), stores them on servers in the
+          United States. PostHog takes part in the EU-US Data Privacy Framework, and transfers to PostHog rely on it.
+        </p>
         <p>You can email us to ask which safeguard applies to a specific provider.</p>
       </>
     ),
@@ -370,6 +378,10 @@ const SECTIONS: LegalSection[] = [
           <li>
             <B>Reports:</B> reports may need to remain available temporarily for moderation, safety, disputes, or legal
             purposes. They are deleted once they are no longer needed for those purposes.
+          </li>
+          <li>
+            <B>Crash reports and problem reports:</B> kept by PostHog for up to 1 year, then deleted automatically. See
+            section 20.
           </li>
           <li>
             <B>Technical and security logs:</B> technical and authentication logs may be retained according to the
@@ -526,8 +538,9 @@ const SECTIONS: LegalSection[] = [
         <p>HealFitMe does not currently sell personal data.</p>
         <p>The current product does not use personal data for cross-context behavioral advertising.</p>
         <p>
-          The App does not include advertising trackers or analytics tools. The website uses anonymous, cookieless visit
-          statistics, as described in section 19.
+          The App does not include advertising trackers or analytics tools. It can send crash reports and problem
+          reports to PostHog, only if you choose to, as described in section 20. The website uses anonymous, cookieless
+          visit statistics, as described in section 19.
         </p>
         <p>
           If we add non-essential tracking or analytics, we will update this Privacy Policy first and ask for your
@@ -630,13 +643,61 @@ const SECTIONS: LegalSection[] = [
       </>
     ),
   },
+  {
+    id: "crash-reports",
+    title: "20. Crash Reports and Problem Reports",
+    body: (
+      <>
+        <p>
+          <B>What is sent.</B>
+        </p>
+        <List>
+          <li>
+            <em>Crash reports</em> are sent only if you turn on &quot;Send crash reports&quot; in Profile → Privacy and
+            data. When the App crashes or hits an error, it sends the error message, where in the App&apos;s code it
+            happened, your phone model and system version, the App version, your phone&apos;s language and time zone,
+            and a random ID created for this installation.
+          </li>
+          <li>
+            <em>Problem reports</em> are sent only when you write a note under Profile → Support → Report a problem and
+            tap Send. A report contains your note, the App version and your phone&apos;s system. It is sent even if
+            crash reports are off, because tapping Send is your choice to send that one report.
+          </li>
+        </List>
+        <p>
+          <B>What is never sent.</B> Your name, email address, account ID, or any health or profile data. Please do not
+          include health details in a problem report note.
+        </p>
+        <p>
+          <B>When the App contacts PostHog.</B> Not at all until you turn crash reports on or send a problem report.
+          Like any internet request, these requests reach PostHog with your IP address. We ask PostHog not to work out
+          your location from it.
+        </p>
+        <p>
+          <B>Who receives it.</B> PostHog, Inc., our crash-reporting provider, on servers in the United States.
+        </p>
+        <p>
+          <B>Why, and on what basis.</B> To find and fix bugs. The legal basis is your consent (GDPR Art. 6(1)(a)),
+          which you give by turning crash reports on or by sending a report.
+        </p>
+        <p>
+          <B>How long it is kept.</B> Up to 1 year, after which PostHog deletes it automatically.
+        </p>
+        <p>
+          <B>Your choices.</B> You can turn crash reports off at any time in Profile → Privacy and data. Reports already
+          waiting to be sent when you turn them off may still be delivered. To ask for a report to be deleted, email{" "}
+          <Email />.
+        </p>
+      </>
+    ),
+  },
 ];
 
 export default function Privacy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      effective="1 December 2026 · Version 2.0"
+      effective="12 December 2026 · Version 2.1"
       intro={
         <>
           <p>
