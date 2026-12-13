@@ -111,7 +111,7 @@ const SECTIONS: LegalSection[] = [
         <DataCard
           title="Profile and Preferences"
           items={[
-            "Age or age band where required",
+            "Birth year and month, used to check that you are 18 or over",
             "Time zone",
             "Reminder settings",
             "Sports and activities",
@@ -120,7 +120,7 @@ const SECTIONS: LegalSection[] = [
             "Preferred session length",
             "Equipment",
             "Training/activity frequency",
-            "Sex: Male or Female",
+            "Sex (optional): Female, Male or Prefer not to say",
             "Other recovery preferences",
           ]}
           purpose="Personalizing recovery recommendations and providing App functionality."
@@ -174,7 +174,7 @@ const SECTIONS: LegalSection[] = [
         <div className="rounded-[16px] bg-mist px-5 py-4">
           <h3 className="font-medium text-ink">Manual Information</h3>
           <p className="mt-1">If you do not connect a health platform, you may provide information manually.</p>
-          <p className="mt-3">Manual information may include recovery-related check-ins and activity information.</p>
+          <p className="mt-3">Manual information may include recovery-related check-ins, quick-add activities and the optional follow-up answers you give about them.</p>
           <p className="mt-3">
             The purpose is to allow HealFitMe to provide recovery guidance without requiring a connected wearable or
             health platform.
@@ -367,9 +367,10 @@ const SECTIONS: LegalSection[] = [
             applicable deletion process.
           </li>
           <li>
-            <B>Individual entries:</B> the current MVP does not provide a separate in-app deletion control for every
-            historical entry. You can contact us to request deletion or correction of individual data, and we are working on
-            adding this to the App.
+            <B>Individual entries:</B> in the App, under Stats, you can change or delete each check-in, quick-add
+            activity and completed mission from the last 30 days (Your entries). Deleting an entry removes it from your
+            account. For older data, or anything you cannot change in the App, email <Email /> and we will correct or
+            delete it.
           </li>
           <li>
             <B>Community information:</B> community data is handled according to the applicable community and deletion
@@ -406,7 +407,10 @@ const SECTIONS: LegalSection[] = [
     title: "9. Account Deletion",
     body: (
       <>
-        <p>Users can request account deletion through the available account controls or by contacting HealFitMe.</p>
+        <p>
+          You can delete your account yourself in the App, under Profile (Delete account, which asks for your password),
+          or by contacting HealFitMe at <Email />.
+        </p>
         <p>Deletion is designed to remove the user&apos;s account and associated personal data from active systems.</p>
         <p>Some information may temporarily remain in:</p>
         <List>
@@ -438,6 +442,12 @@ const SECTIONS: LegalSection[] = [
           <li>Request information about automated processing</li>
           <li>Request human review where applicable</li>
         </List>
+        <p>
+          You can use several of these rights directly in the App. Under Profile, Privacy and data, you can download a
+          copy of your data as a file (Export my data, available once an hour), turn optional consents on or off, and
+          withdraw consent, which deletes your account and your data. Under Stats, Your entries, you can correct or
+          delete individual entries. For any other request, or if you cannot use these controls, email <Email />.
+        </p>
         <p>
           To make a request: <Email />
         </p>
@@ -697,7 +707,7 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      effective="12 December 2026 · Version 2.1"
+      effective="13 December 2026 · Version 2.2"
       intro={
         <>
           <p>
